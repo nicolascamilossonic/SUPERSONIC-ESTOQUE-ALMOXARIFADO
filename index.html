@@ -99,22 +99,22 @@
                     </div>
 
                     <nav class="p-4 space-y-1.5 text-sm font-medium">
-                        <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition text-indigo-400 bg-indigo-950/50 border border-indigo-800/30">
+                        <button type="button" onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition text-indigo-400 bg-indigo-950/50 border border-indigo-800/30">
                             <i class="fa-solid fa-chart-pie w-5 text-center"></i> Dashboard
                         </button>
-                        <button onclick="switchTab('items')" id="nav-items" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition text-slate-400 hover:text-slate-200 hover:bg-slate-800/50">
+                        <button type="button" onclick="switchTab('items')" id="nav-items" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition text-slate-400 hover:text-slate-200 hover:bg-slate-800/50">
                             <i class="fa-solid fa-box-archive w-5 text-center"></i> Cadastro de Peças
                         </button>
-                        <button onclick="switchTab('inflow')" id="nav-inflow" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition text-slate-400 hover:text-slate-200 hover:bg-slate-800/50">
+                        <button type="button" onclick="switchTab('inflow')" id="nav-inflow" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition text-slate-400 hover:text-slate-200 hover:bg-slate-800/50">
                             <i class="fa-solid fa-circle-arrow-down w-5 text-center text-emerald-400"></i> Registrar Entrada
                         </button>
-                        <button onclick="switchTab('outflow')" id="nav-outflow" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition text-slate-400 hover:text-slate-200 hover:bg-slate-800/50">
+                        <button type="button" onclick="switchTab('outflow')" id="nav-outflow" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition text-slate-400 hover:text-slate-200 hover:bg-slate-800/50">
                             <i class="fa-solid fa-circle-arrow-up w-5 text-center text-rose-400"></i> Dar Baixa (Saída)
                         </button>
-                        <button onclick="switchTab('reports')" id="nav-reports" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition text-slate-400 hover:text-slate-200 hover:bg-slate-800/50">
+                        <button type="button" onclick="switchTab('reports')" id="nav-reports" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition text-slate-400 hover:text-slate-200 hover:bg-slate-800/50">
                             <i class="fa-solid fa-file-invoice-dollar w-5 text-center"></i> Relatórios & Auditoria
                         </button>
-                        <button onclick="switchTab('users')" id="nav-users" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition text-slate-400 hover:text-slate-200 hover:bg-slate-800/50">
+                        <button type="button" onclick="switchTab('users')" id="nav-users" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition text-slate-400 hover:text-slate-200 hover:bg-slate-800/50">
                             <i class="fa-solid fa-users-gear w-5 text-center"></i> Operadores / Usuários
                         </button>
                     </nav>
@@ -131,7 +131,7 @@
                                 <div class="text-[10px] text-indigo-400 font-medium capitalize" id="userRoleDisplay">Administrador</div>
                             </div>
                         </div>
-                        <button onclick="handleLogout()" title="Sair do Sistema" class="p-2 text-slate-400 hover:text-rose-400 hover:bg-slate-800 rounded-lg transition">
+                        <button type="button" onclick="handleLogout()" title="Sair do Sistema" class="p-2 text-slate-400 hover:text-rose-400 hover:bg-slate-800 rounded-lg transition">
                             <i class="fa-solid fa-right-from-bracket"></i>
                         </button>
                     </div>
@@ -145,7 +145,7 @@
                         <i class="fa-solid fa-server text-emerald-400 text-xs"></i>
                         <span>Servidor Almoxarifado Campinas: <strong class="text-slate-200 font-mono">ONLINE</strong></span>
                     </div>
-                    <button onclick="handleLogout()" class="md:hidden text-xs px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-rose-400 flex items-center gap-1.5">
+                    <button type="button" onclick="handleLogout()" class="md:hidden text-xs px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-rose-400 flex items-center gap-1.5">
                         <i class="fa-solid fa-right-from-bracket"></i> Sair
                     </button>
                 </header>
@@ -233,7 +233,7 @@
                                 </div>
                                 <div>
                                     <label class="block text-slate-300 font-semibold mb-1">Preço Unitário (R$) *</label>
-                                    <input type="number" step="0.01" id="itemPrice" required placeholder="0.00" class="w-full p-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                    <input type="number" step="0.01" min="0" id="itemPrice" required placeholder="0.00" class="w-full p-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
                                 </div>
                             </div>
 
@@ -351,7 +351,7 @@
                                 </div>
                                 <div>
                                     <label class="block text-slate-300 font-semibold mb-1">Nome de Usuário (Login) *</label>
-                                    <input type="text" id="newUserUsername" required placeholder="Ex: carlos silva" class="w-full p-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                    <input type="text" id="newUserUsername" required placeholder="Ex: carlos.silva" class="w-full p-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
                                 </div>
                             </div>
 
@@ -431,323 +431,537 @@
             <div class="grid grid-cols-3 gap-2">
                 <div>
                     <label class="block text-slate-300 mb-1 font-semibold">Saldo</label>
-                    <input type="number" id="editItemStock" class="w-full p-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white">
+                    <input type="number" min="0" id="editItemStock" class="w-full p-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white">
                 </div>
                 <div>
                     <label class="block text-slate-300 mb-1 font-semibold">Est. Mín.</label>
-                    <input type="number" id="editItemMinStock" class="w-full p-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white">
+                    <input type="number" min="0" id="editItemMinStock" class="w-full p-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white">
                 </div>
                 <div>
                     <label class="block text-slate-300 mb-1 font-semibold">Preço (R$)</label>
-                    <input type="number" step="0.01" id="editItemPrice" class="w-full p-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white">
+                    <input type="number" step="0.01" min="0" id="editItemPrice" class="w-full p-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white">
                 </div>
             </div>
             <div class="flex justify-end gap-2 pt-2">
-                <button onclick="closeEditModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl font-semibold cursor-pointer">Cancelar</button>
-                <button onclick="saveItemEdit()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl font-semibold cursor-pointer">Salvar Alterações</button>
+                <button type="button" onclick="closeEditModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl font-semibold cursor-pointer">Cancelar</button>
+                <button type="button" onclick="saveItemEdit()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl font-semibold cursor-pointer">Salvar Alterações</button>
             </div>
         </div>
     </div>
 
-    <!-- SCRIPT DE LÓGICA COMPLETA E CORRIGIDA -->
+    <!-- SCRIPT DE LÓGICA COMPLETA E REVISADA -->
     <script>
+        const STORAGE_USERS = "supersonic_campinas_users_v1";
+        const STORAGE_ITEMS = "supersonic_campinas_items_v1";
+        const STORAGE_HISTORY = "supersonic_campinas_history_v1";
+        const SESSION_USER = "supersonic_campinas_session_v1";
+
         const defaultUsers = [
-            { username: "nicolas camilo", name: "Nicolas Camilo", pass: "321", role: "Administrador", avatar: "NC" },
-            { username: "gabriel caetano", name: "Gabriel Caetano", pass: "456", role: "Operador", avatar: "GC" }
-        ];
-
-        let usersDB = JSON.parse(localStorage.getItem('supersonic_users')) || [];
-
-        defaultUsers.forEach(defUser => {
-            if (!usersDB.some(u => u.username === defUser.username)) {
-                usersDB.push(defUser);
+            {
+                name: "Nicolas Camilo",
+                username: "nicolas",
+                password: "123",
+                role: "Administrador"
+            },
+            {
+                name: "Operador Almoxarifado",
+                username: "operador",
+                password: "123",
+                role: "Operador"
             }
-        });
-
-        let currentUser = null;
-
-        let partsData = JSON.parse(localStorage.getItem('supersonic_parts')) || [
-            { code: "PEC-001", name: "Filtro de Ar", street: "Rua A", shelf: "Prat. 01", box: "Box 05", stock: 12, minStock: 5, price: 45.00 },
-            { code: "PEC-002", name: "Óleo 15W40 (Litro)", street: "Rua B", shelf: "Prat. 03", box: "G-10", stock: 3, minStock: 10, price: 32.50 }
         ];
 
-        let historyLogs = JSON.parse(localStorage.getItem('supersonic_logs')) || [];
+        function escapeHtml(text) {
+            return String(text ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
 
-        function saveAllData() {
-            localStorage.setItem('supersonic_users', JSON.stringify(usersDB));
-            localStorage.setItem('supersonic_parts', JSON.stringify(partsData));
-            localStorage.setItem('supersonic_logs', JSON.stringify(historyLogs));
-            updateUI();
+        function loadList(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                if (!raw) return Array.isArray(fallback) ? [...fallback] : [];
+                const parsed = JSON.parse(raw);
+                return Array.isArray(parsed) ? parsed : (Array.isArray(fallback) ? [...fallback] : []);
+            } catch (err) {
+                console.error("Erro ao ler dados de", key, err);
+                return Array.isArray(fallback) ? [...fallback] : [];
+            }
+        }
+
+        function getUsers() {
+            let users = loadList(STORAGE_USERS, null);
+            if (!users || users.length === 0) {
+                users = [...defaultUsers];
+                localStorage.setItem(STORAGE_USERS, JSON.stringify(users));
+            }
+            return users;
+        }
+
+        function saveUsers(users) {
+            localStorage.setItem(STORAGE_USERS, JSON.stringify(users));
+        }
+
+        function getItems() {
+            return loadList(STORAGE_ITEMS, []);
+        }
+
+        function saveItems(items) {
+            localStorage.setItem(STORAGE_ITEMS, JSON.stringify(items));
+        }
+
+        function getHistory() {
+            return loadList(STORAGE_HISTORY, []);
+        }
+
+        function saveHistory(history) {
+            localStorage.setItem(STORAGE_HISTORY, JSON.stringify(history));
+        }
+
+        function getActiveSession() {
+            try {
+                const raw = sessionStorage.getItem(SESSION_USER);
+                if (!raw) return null;
+                const parsed = JSON.parse(raw);
+                return parsed && parsed.username ? parsed : null;
+            } catch {
+                return null;
+            }
+        }
+
+        function getInitials(name) {
+            const parts = String(name || "US").trim().split(/\s+/);
+            if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+            return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+        }
+
+        function formatCurrency(value) {
+            const num = Number(value) || 0;
+            return num.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+        }
+
+        function formatLocation(item) {
+            const parts = [item.street, item.shelf, item.box]
+                .map((v) => String(v || "").trim())
+                .filter(Boolean);
+            return parts.length > 0 ? parts.join(" / ") : "Não informada";
+        }
+
+        function addAuditLog(type, itemDesc, qty) {
+            const session = getActiveSession();
+            const operator = session ? `${session.name} (${session.username})` : "Sistema";
+            const history = getHistory();
+            history.unshift({
+                date: new Date().toLocaleString("pt-BR"),
+                type,
+                item: itemDesc,
+                qty,
+                operator
+            });
+            saveHistory(history);
         }
 
         function handleLogin(event) {
             event.preventDefault();
-            const userInput = document.getElementById('loginUsername').value.trim().toLowerCase();
-            const passInput = document.getElementById('loginPassword').value.trim();
-            const errorDiv = document.getElementById('loginError');
+            const inputUser = document.getElementById("loginUsername").value.trim().toLowerCase();
+            const inputPass = document.getElementById("loginPassword").value;
+            const errorBox = document.getElementById("loginError");
 
-            const userFound = usersDB.find(u => u.username.trim().toLowerCase() === userInput && u.pass.trim() === passInput);
+            const users = getUsers();
+            const found = users.find(
+                (u) => String(u.username || "").trim().toLowerCase() === inputUser && String(u.password) === inputPass
+            );
 
-            if (userFound) {
-                currentUser = userFound;
-                errorDiv.classList.add('hidden');
-                document.getElementById('loginScreen').classList.add('hidden');
-                document.getElementById('mainLayout').classList.remove('hidden');
-                
-                document.getElementById('userNameDisplay').innerText = userFound.name;
-                document.getElementById('userRoleDisplay').innerText = userFound.role;
-                document.getElementById('userAvatar').innerText = userFound.avatar;
-
-                updateUI();
-            } else {
-                errorDiv.classList.remove('hidden');
+            if (!found) {
+                errorBox.classList.remove("hidden");
+                return;
             }
+
+            errorBox.classList.add("hidden");
+            sessionStorage.setItem(SESSION_USER, JSON.stringify({
+                name: found.name,
+                username: found.username,
+                role: found.role
+            }));
+
+            document.getElementById("loginForm").reset();
+            showMainApp();
         }
 
         function handleLogout() {
-            document.getElementById('loginScreen').classList.remove('hidden');
-            document.getElementById('mainLayout').classList.add('hidden');
-            document.getElementById('loginPassword').value = '';
-            currentUser = null;
+            sessionStorage.removeItem(SESSION_USER);
+            document.getElementById("mainLayout").classList.add("hidden");
+            document.getElementById("loginScreen").classList.remove("hidden");
+            document.getElementById("loginError").classList.add("hidden");
         }
 
-        function switchTab(tabId) {
-            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.add('hidden'));
-            const selectedTab = document.getElementById('tab-' + tabId);
-            if (selectedTab) selectedTab.classList.remove('hidden');
-
-            document.querySelectorAll('.nav-btn').forEach(btn => {
-                btn.classList.remove('text-indigo-400', 'bg-indigo-950/50', 'border', 'border-indigo-800/30');
-                btn.classList.add('text-slate-400', 'hover:text-slate-200', 'hover:bg-slate-800/50');
-            });
-            const activeBtn = document.getElementById('nav-' + tabId);
-            if (activeBtn) {
-                activeBtn.classList.remove('text-slate-400', 'hover:text-slate-200', 'hover:bg-slate-800/50');
-                activeBtn.classList.add('text-indigo-400', 'bg-indigo-950/50', 'border', 'border-indigo-800/30');
+        function showMainApp() {
+            const session = getActiveSession();
+            if (!session) {
+                handleLogout();
+                return;
             }
+
+            document.getElementById("loginScreen").classList.add("hidden");
+            document.getElementById("mainLayout").classList.remove("hidden");
+
+            document.getElementById("userNameDisplay").textContent = session.name || session.username;
+            document.getElementById("userRoleDisplay").textContent = session.role || "Operador";
+            document.getElementById("userAvatar").textContent = getInitials(session.name || session.username);
+
+            switchTab("dashboard");
+            updateUI();
+        }
+
+        function switchTab(tabName) {
+            const sections = document.querySelectorAll(".tab-content");
+            sections.forEach((sec) => sec.classList.add("hidden"));
+
+            const target = document.getElementById(`tab-${tabName}`);
+            if (target) target.classList.remove("hidden");
+
+            const buttons = document.querySelectorAll(".nav-btn");
+            buttons.forEach((btn) => {
+                btn.classList.remove("text-indigo-400", "bg-indigo-950/50", "border", "border-indigo-800/30");
+                btn.classList.add("text-slate-400");
+            });
+
+            const activeBtn = document.getElementById(`nav-${tabName}`);
+            if (activeBtn) {
+                activeBtn.classList.remove("text-slate-400");
+                activeBtn.classList.add("text-indigo-400", "bg-indigo-950/50", "border", "border-indigo-800/30");
+            }
+
+            updateUI();
         }
 
         function handleNewUser(event) {
             event.preventDefault();
-            const name = document.getElementById('newUserName').value.trim();
-            const username = document.getElementById('newUserUsername').value.trim().toLowerCase();
-            const pass = document.getElementById('newUserPass').value.trim();
-            const role = document.getElementById('newUserRole').value;
+            const name = document.getElementById("newUserName").value.trim();
+            const username = document.getElementById("newUserUsername").value.trim().toLowerCase();
+            const password = document.getElementById("newUserPass").value;
+            const role = document.getElementById("newUserRole").value;
 
-            const avatar = name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
-
-            if (usersDB.some(u => u.username === username)) {
-                alert('Este nome de usuário (login) já está cadastrado!');
+            if (!name || !username || !password) {
+                alert("Preencha nome completo, usuário de login e senha.");
                 return;
             }
 
-            usersDB.push({ username, name, pass, role, avatar });
-            saveAllData();
+            const users = getUsers();
+            const exists = users.some((u) => String(u.username || "").trim().toLowerCase() === username);
+            if (exists) {
+                alert(`O usuário "${username}" já está cadastrado.`);
+                return;
+            }
 
-            alert(`Usuário ${name} cadastrado com sucesso!`);
+            users.push({ name, username, password, role });
+            saveUsers(users);
+            addAuditLog("Novo Usuário", `${name} (${username}) - ${role}`, 1);
+
             event.target.reset();
+            updateUI();
+            alert(`Usuário "${username}" cadastrado com sucesso!`);
         }
 
-        function deleteUser(idx) {
-            if (usersDB[idx].username === currentUser.username) {
-                alert('Você não pode excluir seu próprio usuário logado!');
+        function deleteUser(index) {
+            const users = getUsers();
+            const target = users[index];
+            if (!target) return;
+
+            const session = getActiveSession();
+            if (session && String(session.username).toLowerCase() === String(target.username).toLowerCase()) {
+                alert("Você não pode excluir o usuário que está logado no momento.");
                 return;
             }
-            if (confirm(`Deseja realmente remover o usuário "${usersDB[idx].name}"?`)) {
-                usersDB.splice(idx, 1);
-                saveAllData();
+
+            if (users.length <= 1) {
+                alert("O sistema precisa manter pelo menos 1 usuário cadastrado.");
+                return;
             }
+
+            if (!confirm(`Deseja realmente remover o usuário "${target.username}"?`)) return;
+
+            users.splice(index, 1);
+            saveUsers(users);
+            addAuditLog("Exclusão Usuário", `${target.name} (${target.username})`, 1);
+            updateUI();
         }
 
         function handleNewItem(event) {
             event.preventDefault();
-            const code = document.getElementById('itemCode').value.trim();
-            const name = document.getElementById('itemName').value.trim();
-            const street = document.getElementById('itemStreet').value.trim() || '-';
-            const shelf = document.getElementById('itemShelf').value.trim() || '-';
-            const box = document.getElementById('itemBox').value.trim() || '-';
-            const stock = parseFloat(document.getElementById('itemStock').value);
-            const minStock = parseFloat(document.getElementById('itemMinStock').value);
-            const price = parseFloat(document.getElementById('itemPrice').value);
+            const code = document.getElementById("itemCode").value.trim();
+            const name = document.getElementById("itemName").value.trim();
+            const street = document.getElementById("itemStreet").value.trim();
+            const shelf = document.getElementById("itemShelf").value.trim();
+            const box = document.getElementById("itemBox").value.trim();
+            const stock = Math.max(0, parseInt(document.getElementById("itemStock").value, 10) || 0);
+            const minStock = Math.max(0, parseInt(document.getElementById("itemMinStock").value, 10) || 0);
+            const price = Math.max(0, parseFloat(document.getElementById("itemPrice").value) || 0);
 
-            partsData.push({ code, name, street, shelf, box, stock, minStock, price });
-            addLog("Cadastro", `${code} - ${name}`, stock);
-            saveAllData();
+            if (!code || !name) {
+                alert("Informe o código interno e o nome da peça.");
+                return;
+            }
 
-            alert('Peça cadastrada com sucesso!');
+            const items = getItems();
+            const codeExists = items.some((i) => String(i.code || "").trim().toLowerCase() === code.toLowerCase());
+            if (codeExists) {
+                alert(`Já existe uma peça cadastrada com o código "${code}".`);
+                return;
+            }
+
+            items.push({ code, name, street, shelf, box, stock, minStock, price });
+            saveItems(items);
+            addAuditLog("Cadastro Peça", `${code} - ${name}`, stock);
+
             event.target.reset();
+            document.getElementById("itemStock").value = "0";
+            document.getElementById("itemMinStock").value = "5";
+            updateUI();
+            alert("Peça cadastrada com sucesso!");
         }
 
-        function openEditModal(idx) {
-            const item = partsData[idx];
-            document.getElementById('editItemIndex').value = idx;
-            document.getElementById('editItemCode').value = item.code;
-            document.getElementById('editItemName').value = item.name;
-            document.getElementById('editItemStreet').value = item.street || '';
-            document.getElementById('editItemShelf').value = item.shelf || '';
-            document.getElementById('editItemBox').value = item.box || '';
-            document.getElementById('editItemStock').value = item.stock;
-            document.getElementById('editItemMinStock').value = item.minStock;
-            document.getElementById('editItemPrice').value = item.price;
-            document.getElementById('editModal').classList.remove('hidden');
+        function openEditModal(index) {
+            const items = getItems();
+            const item = items[index];
+            if (!item) return;
+
+            document.getElementById("editItemIndex").value = index;
+            document.getElementById("editItemCode").value = item.code || "";
+            document.getElementById("editItemName").value = item.name || "";
+            document.getElementById("editItemStreet").value = item.street || "";
+            document.getElementById("editItemShelf").value = item.shelf || "";
+            document.getElementById("editItemBox").value = item.box || "";
+            document.getElementById("editItemStock").value = item.stock ?? 0;
+            document.getElementById("editItemMinStock").value = item.minStock ?? 0;
+            document.getElementById("editItemPrice").value = item.price ?? 0;
+
+            document.getElementById("editModal").classList.remove("hidden");
         }
 
         function closeEditModal() {
-            document.getElementById('editModal').classList.add('hidden');
+            document.getElementById("editModal").classList.add("hidden");
         }
 
         function saveItemEdit() {
-            const idx = document.getElementById('editItemIndex').value;
-            partsData[idx].code = document.getElementById('editItemCode').value.trim();
-            partsData[idx].name = document.getElementById('editItemName').value.trim();
-            partsData[idx].street = document.getElementById('editItemStreet').value.trim() || '-';
-            partsData[idx].shelf = document.getElementById('editItemShelf').value.trim() || '-';
-            partsData[idx].box = document.getElementById('editItemBox').value.trim() || '-';
-            partsData[idx].stock = parseFloat(document.getElementById('editItemStock').value);
-            partsData[idx].minStock = parseFloat(document.getElementById('editItemMinStock').value);
-            partsData[idx].price = parseFloat(document.getElementById('editItemPrice').value);
+            const index = parseInt(document.getElementById("editItemIndex").value, 10);
+            const items = getItems();
+            if (!items[index]) return;
 
-            addLog("Edição", partsData[idx].name, partsData[idx].stock);
-            saveAllData();
+            const code = document.getElementById("editItemCode").value.trim();
+            const name = document.getElementById("editItemName").value.trim();
+            if (!code || !name) {
+                alert("Código e nome da peça são obrigatórios.");
+                return;
+            }
+
+            items[index] = {
+                code,
+                name,
+                street: document.getElementById("editItemStreet").value.trim(),
+                shelf: document.getElementById("editItemShelf").value.trim(),
+                box: document.getElementById("editItemBox").value.trim(),
+                stock: Math.max(0, parseInt(document.getElementById("editItemStock").value, 10) || 0),
+                minStock: Math.max(0, parseInt(document.getElementById("editItemMinStock").value, 10) || 0),
+                price: Math.max(0, parseFloat(document.getElementById("editItemPrice").value) || 0)
+            };
+
+            saveItems(items);
+            addAuditLog("Edição Peça", `${code} - ${name}`, items[index].stock);
             closeEditModal();
-            alert('Dados da peça alterados com sucesso!');
+            updateUI();
         }
 
-        function deleteItem(idx) {
-            if (confirm(`Deseja realmente excluir a peça "${partsData[idx].name}"?`)) {
-                addLog("Exclusão", partsData[idx].name, partsData[idx].stock);
-                partsData.splice(idx, 1);
-                saveAllData();
-            }
+        function deleteItem(index) {
+            const items = getItems();
+            const item = items[index];
+            if (!item) return;
+
+            if (!confirm(`Excluir a peça "${item.code} - ${item.name}"?`)) return;
+
+            items.splice(index, 1);
+            saveItems(items);
+            addAuditLog("Exclusão Peça", `${item.code} - ${item.name}`, 0);
+            updateUI();
         }
 
         function handleInflow(event) {
             event.preventDefault();
-            const index = document.getElementById('inflowSelect').value;
-            const qty = parseFloat(document.getElementById('inflowQty').value);
+            const select = document.getElementById("inflowSelect");
+            const index = parseInt(select.value, 10);
+            const qty = parseInt(document.getElementById("inflowQty").value, 10);
 
-            if (index !== "" && !isNaN(qty)) {
-                partsData[index].stock += qty;
-                addLog("Entrada", partsData[index].name, qty);
-                saveAllData();
-                alert('Entrada registrada com sucesso!');
-                event.target.reset();
+            const items = getItems();
+            if (isNaN(index) || !items[index]) {
+                alert("Selecione uma peça válida.");
+                return;
             }
+            if (!qty || qty < 1) {
+                alert("Informe uma quantidade maior que zero.");
+                return;
+            }
+
+            items[index].stock = (Number(items[index].stock) || 0) + qty;
+            saveItems(items);
+            addAuditLog("Entrada", `${items[index].code} - ${items[index].name}`, qty);
+
+            event.target.reset();
+            updateUI();
+            alert(`Entrada de ${qty} unidade(s) registrada!`);
         }
 
         function handleOutflow(event) {
             event.preventDefault();
-            const index = document.getElementById('outflowSelect').value;
-            const qty = parseFloat(document.getElementById('outflowQty').value);
+            const select = document.getElementById("outflowSelect");
+            const index = parseInt(select.value, 10);
+            const qty = parseInt(document.getElementById("outflowQty").value, 10);
 
-            if (index !== "" && !isNaN(qty)) {
-                if (partsData[index].stock >= qty) {
-                    partsData[index].stock -= qty;
-                    addLog("Saída", partsData[index].name, qty);
-                    saveAllData();
-                    alert('Baixa registrada com sucesso!');
-                    event.target.reset();
-                } else {
-                    alert('Quantidade indisponível em estoque!');
-                }
+            const items = getItems();
+            if (isNaN(index) || !items[index]) {
+                alert("Selecione uma peça válida.");
+                return;
             }
-        }
+            if (!qty || qty < 1) {
+                alert("Informe uma quantidade maior que zero.");
+                return;
+            }
 
-        function addLog(type, itemInfo, qty) {
-            const now = new Date();
-            historyLogs.unshift({
-                date: now.toLocaleString('pt-BR'),
-                type: type,
-                item: itemInfo,
-                qty: qty,
-                user: currentUser ? currentUser.name : 'Sistema'
-            });
+            const currentStock = Number(items[index].stock) || 0;
+            if (qty > currentStock) {
+                alert(`Saldo insuficiente! Saldo atual: ${currentStock}.`);
+                return;
+            }
+
+            items[index].stock = currentStock - qty;
+            saveItems(items);
+            addAuditLog("Saída", `${items[index].code} - ${items[index].name}`, qty);
+
+            event.target.reset();
+            updateUI();
+            alert(`Baixa de ${qty} unidade(s) registrada!`);
         }
 
         function updateUI() {
-            document.getElementById('dashTotalItems').innerText = partsData.length;
-            
-            const totalValue = partsData.reduce((sum, item) => sum + (item.stock * item.price), 0);
-            document.getElementById('dashTotalValue').innerText = 'R$ ' + totalValue.toLocaleString('pt-BR', { minimumFractionDigits: 2 });
+            const items = getItems();
+            const users = getUsers();
+            const history = getHistory();
 
-            const lowStockCount = partsData.filter(item => item.stock <= item.minStock).length;
-            document.getElementById('dashLowStock').innerText = lowStockCount;
-            document.getElementById('dashTotalMoves').innerText = historyLogs.length;
+            // 1. Dashboard
+            const totalQty = items.reduce((acc, i) => acc + (Number(i.stock) || 0), 0);
+            const totalValue = items.reduce((acc, i) => acc + ((Number(i.stock) || 0) * (Number(i.price) || 0)), 0);
+            const lowStockCount = items.filter((i) => (Number(i.stock) || 0) <= (Number(i.minStock) || 0)).length;
 
-            const filterText = (document.getElementById('searchItemInput')?.value || '').toLowerCase();
-            const tbody = document.getElementById('itemsTableBody');
-            tbody.innerHTML = '';
-            
-            const inflowSelect = document.getElementById('inflowSelect');
-            const outflowSelect = document.getElementById('outflowSelect');
-            
-            inflowSelect.innerHTML = '<option value="">Selecione uma peça...</option>';
-            outflowSelect.innerHTML = '<option value="">Selecione uma peça...</option>';
+            document.getElementById("dashTotalItems").textContent = `${items.length} (${totalQty} un)`;
+            document.getElementById("dashTotalValue").textContent = formatCurrency(totalValue);
+            document.getElementById("dashLowStock").textContent = lowStockCount;
+            document.getElementById("dashTotalMoves").textContent = history.length;
 
-            partsData.forEach((item, idx) => {
-                const locationStr = `${item.street || '-'} / ${item.shelf || '-'} / ${item.box || '-'}`;
-                
-                if (item.code.toLowerCase().includes(filterText) || item.name.toLowerCase().includes(filterText) || locationStr.toLowerCase().includes(filterText)) {
-                    const tr = document.createElement('tr');
+            // 2. Tabela de Peças
+            const searchTerm = (document.getElementById("searchItemInput")?.value || "").trim().toLowerCase();
+            const itemsTbody = document.getElementById("itemsTableBody");
+            itemsTbody.innerHTML = "";
+
+            const filteredItems = items
+                .map((item, idx) => ({ item, idx }))
+                .filter(({ item }) => {
+                    if (!searchTerm) return true;
+                    const loc = formatLocation(item).toLowerCase();
+                    return (
+                        String(item.code || "").toLowerCase().includes(searchTerm) ||
+                        String(item.name || "").toLowerCase().includes(searchTerm) ||
+                        loc.includes(searchTerm)
+                    );
+                });
+
+            if (filteredItems.length === 0) {
+                itemsTbody.innerHTML = `<tr><td colspan="7" class="p-4 text-center text-slate-500">Nenhuma peça encontrada.</td></tr>`;
+            } else {
+                filteredItems.forEach(({ item, idx }) => {
+                    const isCritical = (Number(item.stock) || 0) <= (Number(item.minStock) || 0);
+                    const stockBadge = isCritical
+                        ? `<span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-semibold">${Number(item.stock) || 0}</span>`
+                        : `<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-semibold">${Number(item.stock) || 0}</span>`;
+
+                    const tr = document.createElement("tr");
+                    tr.className = "hover:bg-slate-900/40";
                     tr.innerHTML = `
-                        <td class="p-2 font-mono font-bold">${item.code}</td>
-                        <td class="p-2">${item.name}</td>
-                        <td class="p-2 text-indigo-300 font-medium">
-                            <i class="fa-solid fa-location-dot text-[10px] text-indigo-400 mr-1"></i>${locationStr}
-                        </td>
-                        <td class="p-2 ${item.stock <= item.minStock ? 'text-rose-400 font-bold' : ''}">${item.stock}</td>
-                        <td class="p-2">${item.minStock}</td>
-                        <td class="p-2">R$ ${item.price.toFixed(2)}</td>
-                        <td class="p-2 text-center flex items-center justify-center gap-2">
-                            <button onclick="openEditModal(${idx})" title="Editar Peça" class="p-1.5 text-indigo-400 hover:text-indigo-300 hover:bg-slate-800 rounded transition cursor-pointer">
-                                <i class="fa-solid fa-pen-to-square"></i>
-                            </button>
-                            <button onclick="deleteItem(${idx})" title="Excluir Peça" class="p-1.5 text-rose-400 hover:text-rose-300 hover:bg-slate-800 rounded transition cursor-pointer">
-                                <i class="fa-solid fa-trash"></i>
-                            </button>
+                        <td class="p-2 font-mono text-indigo-300">${escapeHtml(item.code)}</td>
+                        <td class="p-2 font-medium text-white">${escapeHtml(item.name)}</td>
+                        <td class="p-2 text-slate-400">${escapeHtml(formatLocation(item))}</td>
+                        <td class="p-2">${stockBadge}</td>
+                        <td class="p-2">${Number(item.minStock) || 0}</td>
+                        <td class="p-2">${escapeHtml(formatCurrency(item.price))}</td>
+                        <td class="p-2 text-center space-x-2">
+                            <button type="button" onclick="openEditModal(${idx})" class="text-indigo-400 hover:text-indigo-300" title="Editar"><i class="fa-solid fa-pen"></i></button>
+                            <button type="button" onclick="deleteItem(${idx})" class="text-rose-400 hover:text-rose-300" title="Excluir"><i class="fa-solid fa-trash"></i></button>
                         </td>
                     `;
-                    tbody.appendChild(tr);
-                }
+                    itemsTbody.appendChild(tr);
+                });
+            }
 
-                inflowSelect.innerHTML += `<option value="${idx}">${item.code} - ${item.name} [Loc: ${locationStr}] (Saldo: ${item.stock})</option>`;
-                outflowSelect.innerHTML += `<option value="${idx}">${item.code} - ${item.name} [Loc: ${locationStr}] (Saldo: ${item.stock})</option>`;
-            });
+            // 3. Selects de Entrada e Saída
+            const inflowSelect = document.getElementById("inflowSelect");
+            const outflowSelect = document.getElementById("outflowSelect");
+            const optionsHtml = items.length === 0
+                ? `<option value="">Nenhuma peça cadastrada</option>`
+                : items.map((item, idx) => `<option value="${idx}">${escapeHtml(item.code)} - ${escapeHtml(item.name)} (Saldo: ${Number(item.stock) || 0})</option>`).join("");
 
-            const usersBody = document.getElementById('usersTableBody');
-            usersBody.innerHTML = '';
-            usersDB.forEach((u, idx) => {
-                const tr = document.createElement('tr');
+            inflowSelect.innerHTML = optionsHtml;
+            outflowSelect.innerHTML = optionsHtml;
+
+            // 4. Tabela de Usuários
+            const usersTbody = document.getElementById("usersTableBody");
+            usersTbody.innerHTML = "";
+            users.forEach((u, idx) => {
+                const tr = document.createElement("tr");
+                tr.className = "hover:bg-slate-900/40";
                 tr.innerHTML = `
-                    <td class="p-2 font-semibold">${u.name}</td>
-                    <td class="p-2 font-mono text-slate-400">${u.username}</td>
-                    <td class="p-2"><span class="px-2 py-0.5 rounded-full text-[10px] ${u.role === 'Administrador' ? 'bg-indigo-500/10 text-indigo-400 border border-indigo-500/20' : 'bg-slate-800 text-slate-300'}">${u.role}</span></td>
+                    <td class="p-2 font-medium text-white">${escapeHtml(u.name)}</td>
+                    <td class="p-2 font-mono text-indigo-300">${escapeHtml(u.username)}</td>
+                    <td class="p-2">${escapeHtml(u.role)}</td>
                     <td class="p-2 text-center">
-                        <button onclick="deleteUser(${idx})" title="Remover Usuário" class="p-1.5 text-rose-400 hover:text-rose-300 hover:bg-slate-800 rounded transition cursor-pointer">
-                            <i class="fa-solid fa-trash"></i>
-                        </button>
+                        <button type="button" onclick="deleteUser(${idx})" class="text-rose-400 hover:text-rose-300" title="Remover usuário"><i class="fa-solid fa-trash"></i></button>
                     </td>
                 `;
-                usersBody.appendChild(tr);
+                usersTbody.appendChild(tr);
             });
 
-            const histBody = document.getElementById('historyTableBody');
-            histBody.innerHTML = '';
-            historyLogs.forEach(log => {
-                const tr = document.createElement('tr');
-                const badgeColor = log.type === 'Entrada' ? 'text-emerald-400' : (log.type === 'Saída' ? 'text-rose-400' : 'text-indigo-400');
-                tr.innerHTML = `
-                    <td class="p-2">${log.date}</td>
-                    <td class="p-2 font-bold ${badgeColor}">${log.type}</td>
-                    <td class="p-2">${log.item}</td>
-                    <td class="p-2">${log.qty}</td>
-                    <td class="p-2">${log.user}</td>
-                `;
-                histBody.appendChild(tr);
-            });
+            // 5. Tabela de Histórico / Auditoria
+            const historyTbody = document.getElementById("historyTableBody");
+            historyTbody.innerHTML = "";
+            if (history.length === 0) {
+                historyTbody.innerHTML = `<tr><td colspan="5" class="p-4 text-center text-slate-500">Nenhuma movimentação registrada ainda.</td></tr>`;
+            } else {
+                history.forEach((h) => {
+                    const isOut = h.type === "Saída" || String(h.type).includes("Exclusão");
+                    const badgeClass = isOut ? "text-rose-300 bg-rose-500/15" : "text-emerald-300 bg-emerald-500/15";
+                    const tr = document.createElement("tr");
+                    tr.className = "hover:bg-slate-900/40";
+                    tr.innerHTML = `
+                        <td class="p-2 text-slate-400 whitespace-nowrap">${escapeHtml(h.date)}</td>
+                        <td class="p-2"><span class="px-2 py-0.5 rounded font-semibold ${badgeClass}">${escapeHtml(h.type)}</span></td>
+                        <td class="p-2 text-white">${escapeHtml(h.item)}</td>
+                        <td class="p-2 font-semibold">${Number(h.qty) || 0}</td>
+                        <td class="p-2 text-slate-300">${escapeHtml(h.operator)}</td>
+                    `;
+                    historyTbody.appendChild(tr);
+                });
+            }
         }
 
-        saveAllData();
+        // Inicialização automática ao abrir a página
+        document.addEventListener("DOMContentLoaded", () => {
+            getUsers();
+            if (getActiveSession()) {
+                showMainApp();
+            } else {
+                updateUI();
+            }
+        });
     </script>
 </body>
 </html>
