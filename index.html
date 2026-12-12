@@ -111,10 +111,6 @@
                         <button type="button" onclick="switchTab('outflow')" id="nav-outflow" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition text-slate-400 hover:text-slate-200 hover:bg-slate-800/50">
                             <i class="fa-solid fa-circle-arrow-up w-5 text-center text-rose-400"></i> Dar Baixa (Saída)
                         </button>
-                        <!-- NOVA ABA: SOLICITANTES -->
-                        <button type="button" onclick="switchTab('requesters')" id="nav-requesters" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition text-slate-400 hover:text-slate-200 hover:bg-slate-800/50">
-                            <i class="fa-solid fa-helmet-safety w-5 text-center text-amber-400"></i> Solicitantes / Retirada
-                        </button>
                         <button type="button" onclick="switchTab('reports')" id="nav-reports" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition text-slate-400 hover:text-slate-200 hover:bg-slate-800/50">
                             <i class="fa-solid fa-file-invoice-dollar w-5 text-center"></i> Relatórios & Auditoria
                         </button>
@@ -293,103 +289,34 @@
                         </form>
                     </section>
 
-                    <!-- DAR BAIXA (SAÍDA) ATUALIZADO -->
+                    <!-- DAR BAIXA (SAÍDA) -->
                     <section id="tab-outflow" class="tab-content hidden space-y-6">
                         <div>
                             <h2 class="text-xl font-bold text-white">Dar Baixa (Saída de Estoque)</h2>
-                            <p class="text-xs text-slate-400">Registrar a retirada de peças e identificar o responsável.</p>
+                            <p class="text-xs text-slate-400">Registrar a retirada de peças do estoque.</p>
                         </div>
 
                         <form onsubmit="handleOutflow(event)" class="glass-panel p-6 rounded-2xl border border-slate-800 max-w-2xl space-y-4 text-xs">
-                            
-                            <!-- IDENTIFICAÇÃO AUTOMÁTICA DE QUEM ESTÁ ENTREGANDO -->
-                            <div class="p-3 bg-indigo-950/30 border border-indigo-500/30 rounded-xl flex items-center justify-between">
-                                <span class="text-slate-300 flex items-center gap-2">
-                                    <i class="fa-solid fa-user-check text-indigo-400"></i>
-                                    Operador que está liberando a peça:
-                                </span>
-                                <strong class="text-indigo-300 font-semibold" id="outflowOperatorBadge">-</strong>
-                            </div>
-
                             <div>
-                                <label class="block text-slate-300 font-semibold mb-1">Selecione a Peça / Item *</label>
+                                <label class="block text-slate-300 font-semibold mb-1">Selecione a Peça *</label>
                                 <select id="outflowSelect" required class="w-full p-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
                                 </select>
                             </div>
-
-                            <!-- NOVO CAMPO: QUEM FOI RETIRAR -->
-                            <div>
-                                <div class="flex justify-between items-center mb-1">
-                                    <label class="block text-slate-300 font-semibold">Quem está retirando (Solicitante) *</label>
-                                    <button type="button" onclick="switchTab('requesters')" class="text-[11px] text-amber-400 hover:underline cursor-pointer">
-                                        + Cadastrar nova pessoa
-                                    </button>
-                                </div>
-                                <select id="outflowRequesterSelect" required class="w-full p-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                                </select>
-                            </div>
-
                             <div>
                                 <label class="block text-slate-300 font-semibold mb-1">Quantidade Retirada *</label>
                                 <input type="number" id="outflowQty" required min="1" placeholder="Ex: 2" class="w-full p-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
                             </div>
-
                             <button type="submit" class="w-full py-2.5 bg-rose-600 hover:bg-rose-500 text-white font-semibold rounded-xl transition cursor-pointer">
-                                Confirmar Baixa e Registrar Retirada
+                                Confirmar Baixa
                             </button>
                         </form>
                     </section>
 
-                    <!-- NOVA SEÇÃO: CADASTRO DE SOLICITANTES / QUEM RETIRA -->
-                    <section id="tab-requesters" class="tab-content hidden space-y-6">
-                        <div>
-                            <h2 class="text-xl font-bold text-white">Cadastro de Solicitantes (Retirada de Peças)</h2>
-                            <p class="text-xs text-slate-400">Cadastre mecânicos, técnicos ou colaboradores autorizados a retirar materiais.</p>
-                        </div>
-
-                        <form onsubmit="handleNewRequester(event)" class="glass-panel p-6 rounded-2xl border border-slate-800 max-w-2xl space-y-4 text-xs">
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                                <div class="sm:col-span-1">
-                                    <label class="block text-slate-300 font-semibold mb-1">Nome Completo *</label>
-                                    <input type="text" id="reqName" required placeholder="Ex: João Pereira" class="w-full p-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                                </div>
-                                <div>
-                                    <label class="block text-slate-300 font-semibold mb-1">Setor / Função *</label>
-                                    <input type="text" id="reqDept" required placeholder="Ex: Oficina / Mecânica" class="w-full p-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                                </div>
-                                <div>
-                                    <label class="block text-slate-300 font-semibold mb-1">Matrícula / Doc.</label>
-                                    <input type="text" id="reqDoc" placeholder="Ex: MAT-104" class="w-full p-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                                </div>
-                            </div>
-
-                            <button type="submit" class="w-full py-2.5 bg-amber-600 hover:bg-amber-500 text-white font-semibold rounded-xl transition cursor-pointer">
-                                Cadastrar Solicitante
-                            </button>
-                        </form>
-
-                        <div class="glass-panel p-4 rounded-2xl border border-slate-800 overflow-x-auto">
-                            <h3 class="text-sm font-bold text-white mb-3">Pessoas Cadastradas para Retirada</h3>
-                            <table class="w-full text-left text-xs text-slate-300">
-                                <thead class="bg-slate-900 text-slate-400 uppercase text-[10px]">
-                                    <tr>
-                                        <th class="p-2">Nome</th>
-                                        <th class="p-2">Setor / Função</th>
-                                        <th class="p-2">Matrícula / Doc.</th>
-                                        <th class="p-2 text-center">Ação</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="requestersTableBody" class="divide-y divide-slate-800">
-                                </tbody>
-                            </table>
-                        </div>
-                    </section>
-
-                    <!-- RELATÓRIOS & AUDITORIA ATUALIZADO -->
+                    <!-- RELATÓRIOS & AUDITORIA -->
                     <section id="tab-reports" class="tab-content hidden space-y-6">
                         <div>
                             <h2 class="text-xl font-bold text-white">Relatórios & Auditoria</h2>
-                            <p class="text-xs text-slate-400">Histórico completo de entradas, saídas, quem retirou e quem liberou.</p>
+                            <p class="text-xs text-slate-400">Histórico de todas as movimentações e ações no sistema.</p>
                         </div>
 
                         <div class="glass-panel p-4 rounded-2xl border border-slate-800 overflow-x-auto">
@@ -398,10 +325,9 @@
                                     <tr>
                                         <th class="p-2">Data / Hora</th>
                                         <th class="p-2">Tipo</th>
-                                        <th class="p-2">Peça / Item</th>
-                                        <th class="p-2">Qtd.</th>
-                                        <th class="p-2">Quem Retirou (Solicitante)</th>
-                                        <th class="p-2">Operador (Quem Liberou)</th>
+                                        <th class="p-2">Peça</th>
+                                        <th class="p-2">Quantidade</th>
+                                        <th class="p-2">Operador</th>
                                     </tr>
                                 </thead>
                                 <tbody id="historyTableBody" class="divide-y divide-slate-800">
@@ -527,7 +453,6 @@
     <script>
         const STORAGE_USERS = "supersonic_campinas_users_v1";
         const STORAGE_ITEMS = "supersonic_campinas_items_v1";
-        const STORAGE_REQUESTERS = "supersonic_campinas_requesters_v1";
         const STORAGE_HISTORY = "supersonic_campinas_history_v1";
         const SESSION_USER = "supersonic_campinas_session_v1";
 
@@ -588,14 +513,6 @@
             localStorage.setItem(STORAGE_ITEMS, JSON.stringify(items));
         }
 
-        function getRequesters() {
-            return loadList(STORAGE_REQUESTERS, []);
-        }
-
-        function saveRequesters(requesters) {
-            localStorage.setItem(STORAGE_REQUESTERS, JSON.stringify(requesters));
-        }
-
         function getHistory() {
             return loadList(STORAGE_HISTORY, []);
         }
@@ -633,7 +550,7 @@
             return parts.length > 0 ? parts.join(" / ") : "Não informada";
         }
 
-        function addAuditLog(type, itemDesc, qty, requester = "-") {
+        function addAuditLog(type, itemDesc, qty) {
             const session = getActiveSession();
             const operator = session ? `${session.name} (${session.username})` : "Sistema";
             const history = getHistory();
@@ -642,7 +559,6 @@
                 type,
                 item: itemDesc,
                 qty,
-                requester,
                 operator
             });
             saveHistory(history);
@@ -692,11 +608,9 @@
             document.getElementById("loginScreen").classList.add("hidden");
             document.getElementById("mainLayout").classList.remove("hidden");
 
-            const displayName = session.name || session.username;
-            document.getElementById("userNameDisplay").textContent = displayName;
+            document.getElementById("userNameDisplay").textContent = session.name || session.username;
             document.getElementById("userRoleDisplay").textContent = session.role || "Operador";
-            document.getElementById("userAvatar").textContent = getInitials(displayName);
-            document.getElementById("outflowOperatorBadge").textContent = `${displayName} (${session.role})`;
+            document.getElementById("userAvatar").textContent = getInitials(session.name || session.username);
 
             switchTab("dashboard");
             updateUI();
@@ -724,41 +638,6 @@
             updateUI();
         }
 
-        /* --- GESTÃO DE SOLICITANTES (QUEM RETIRA) --- */
-        function handleNewRequester(event) {
-            event.preventDefault();
-            const name = document.getElementById("reqName").value.trim();
-            const dept = document.getElementById("reqDept").value.trim();
-            const doc = document.getElementById("reqDoc").value.trim();
-
-            if (!name || !dept) {
-                alert("Preencha o nome completo e o setor do solicitante.");
-                return;
-            }
-
-            const requesters = getRequesters();
-            requesters.push({ name, dept, doc });
-            saveRequesters(requesters);
-            addAuditLog("Novo Solicitante", `${name} - ${dept}`, 1, name);
-
-            event.target.reset();
-            updateUI();
-            alert(`Solicitante "${name}" cadastrado com sucesso!`);
-        }
-
-        function deleteRequester(index) {
-            const requesters = getRequesters();
-            const target = requesters[index];
-            if (!target) return;
-
-            if (!confirm(`Remover o solicitante "${target.name}" da lista?`)) return;
-
-            requesters.splice(index, 1);
-            saveRequesters(requesters);
-            updateUI();
-        }
-
-        /* --- GESTÃO DE USUÁRIOS --- */
         function handleNewUser(event) {
             event.preventDefault();
             const name = document.getElementById("newUserName").value.trim();
@@ -811,7 +690,6 @@
             updateUI();
         }
 
-        /* --- GESTÃO DE PEÇAS --- */
         function handleNewItem(event) {
             event.preventDefault();
             const code = document.getElementById("itemCode").value.trim();
@@ -910,7 +788,6 @@
             updateUI();
         }
 
-        /* --- ENTRADA E SAÍDA --- */
         function handleInflow(event) {
             event.preventDefault();
             const select = document.getElementById("inflowSelect");
@@ -929,7 +806,7 @@
 
             items[index].stock = (Number(items[index].stock) || 0) + qty;
             saveItems(items);
-            addAuditLog("Entrada", `${items[index].code} - ${items[index].name}`, qty, "-");
+            addAuditLog("Entrada", `${items[index].code} - ${items[index].name}`, qty);
 
             event.target.reset();
             updateUI();
@@ -939,20 +816,12 @@
         function handleOutflow(event) {
             event.preventDefault();
             const select = document.getElementById("outflowSelect");
-            const reqSelect = document.getElementById("outflowRequesterSelect");
             const index = parseInt(select.value, 10);
-            const reqIndex = parseInt(reqSelect.value, 10);
             const qty = parseInt(document.getElementById("outflowQty").value, 10);
 
             const items = getItems();
-            const requesters = getRequesters();
-
             if (isNaN(index) || !items[index]) {
                 alert("Selecione uma peça válida.");
-                return;
-            }
-            if (isNaN(reqIndex) || !requesters[reqIndex]) {
-                alert("Selecione quem está retirando a peça (cadastre na aba Solicitantes caso a lista esteja vazia).");
                 return;
             }
             if (!qty || qty < 1) {
@@ -966,23 +835,18 @@
                 return;
             }
 
-            const reqObj = requesters[reqIndex];
-            const requesterLabel = `${reqObj.name} (${reqObj.dept})`;
-
             items[index].stock = currentStock - qty;
             saveItems(items);
-            addAuditLog("Saída", `${items[index].code} - ${items[index].name}`, qty, requesterLabel);
+            addAuditLog("Saída", `${items[index].code} - ${items[index].name}`, qty);
 
             event.target.reset();
             updateUI();
-            alert(`Baixa de ${qty} unidade(s) registrada para ${reqObj.name}!`);
+            alert(`Baixa de ${qty} unidade(s) registrada!`);
         }
 
-        /* --- ATUALIZAÇÃO DA INTERFACE --- */
         function updateUI() {
             const items = getItems();
             const users = getUsers();
-            const requesters = getRequesters();
             const history = getHistory();
 
             // 1. Dashboard
@@ -1039,7 +903,7 @@
                 });
             }
 
-            // 3. Selects de Entrada e Saída (Peças)
+            // 3. Selects de Entrada e Saída
             const inflowSelect = document.getElementById("inflowSelect");
             const outflowSelect = document.getElementById("outflowSelect");
             const optionsHtml = items.length === 0
@@ -1049,34 +913,7 @@
             inflowSelect.innerHTML = optionsHtml;
             outflowSelect.innerHTML = optionsHtml;
 
-            // 4. Select de Solicitantes na Saída
-            const reqSelect = document.getElementById("outflowRequesterSelect");
-            reqSelect.innerHTML = requesters.length === 0
-                ? `<option value="">Nenhum solicitante cadastrado (Clique em + Cadastrar acima)</option>`
-                : requesters.map((r, idx) => `<option value="${idx}">${escapeHtml(r.name)} — ${escapeHtml(r.dept)} ${r.doc ? '(' + escapeHtml(r.doc) + ')' : ''}</option>`).join("");
-
-            // 5. Tabela de Solicitantes
-            const reqTbody = document.getElementById("requestersTableBody");
-            reqTbody.innerHTML = "";
-            if (requesters.length === 0) {
-                reqTbody.innerHTML = `<tr><td colspan="4" class="p-4 text-center text-slate-500">Nenhuma pessoa cadastrada ainda.</td></tr>`;
-            } else {
-                requesters.forEach((r, idx) => {
-                    const tr = document.createElement("tr");
-                    tr.className = "hover:bg-slate-900/40";
-                    tr.innerHTML = `
-                        <td class="p-2 font-medium text-white">${escapeHtml(r.name)}</td>
-                        <td class="p-2 text-amber-300">${escapeHtml(r.dept)}</td>
-                        <td class="p-2 font-mono text-slate-400">${escapeHtml(r.doc || "-")}</td>
-                        <td class="p-2 text-center">
-                            <button type="button" onclick="deleteRequester(${idx})" class="text-rose-400 hover:text-rose-300" title="Remover"><i class="fa-solid fa-trash"></i></button>
-                        </td>
-                    `;
-                    reqTbody.appendChild(tr);
-                });
-            }
-
-            // 6. Tabela de Usuários
+            // 4. Tabela de Usuários
             const usersTbody = document.getElementById("usersTableBody");
             usersTbody.innerHTML = "";
             users.forEach((u, idx) => {
@@ -1093,11 +930,11 @@
                 usersTbody.appendChild(tr);
             });
 
-            // 7. Tabela de Histórico / Auditoria
+            // 5. Tabela de Histórico / Auditoria
             const historyTbody = document.getElementById("historyTableBody");
             historyTbody.innerHTML = "";
             if (history.length === 0) {
-                historyTbody.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-slate-500">Nenhuma movimentação registrada ainda.</td></tr>`;
+                historyTbody.innerHTML = `<tr><td colspan="5" class="p-4 text-center text-slate-500">Nenhuma movimentação registrada ainda.</td></tr>`;
             } else {
                 history.forEach((h) => {
                     const isOut = h.type === "Saída" || String(h.type).includes("Exclusão");
@@ -1109,7 +946,6 @@
                         <td class="p-2"><span class="px-2 py-0.5 rounded font-semibold ${badgeClass}">${escapeHtml(h.type)}</span></td>
                         <td class="p-2 text-white">${escapeHtml(h.item)}</td>
                         <td class="p-2 font-semibold">${Number(h.qty) || 0}</td>
-                        <td class="p-2 text-amber-300 font-medium">${escapeHtml(h.requester || "-")}</td>
                         <td class="p-2 text-slate-300">${escapeHtml(h.operator)}</td>
                     `;
                     historyTbody.appendChild(tr);
